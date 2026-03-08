@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Be My Valentine KOMA❤️</title>
+
+<style>
+body{
+  text-align:center;
+  font-family:Arial;
+  background:linear-gradient(pink,#ff99cc);
+  margin-top:120px;
+  overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+  position:fixed;
+  bottom:-10px;
+  color:red;
+  font-size:24px;
+  animation:float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-800px);}
+}
+
+h1{
+  font-size:40px;
+}
+
+button{
+  padding:12px 25px;
+  font-size:20px;
+  margin:10px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+/* 3D button effect */
+#yes{
+  background-color:#ff4d6d;
+  color:white;
+  box-shadow:0 5px #b0304b;
+}
+
+#yes:active{
+  box-shadow:0 2px #b0304b;
+  transform:translateY(3px);
+}
+
+#no{
+  background-color:#cccccc;
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ Will you be my Bacche ki Maa? ❤️</h1>
+
+<button id="yes" onclick="yes()">Yes 💖</button>
+<button id="no" onclick="move()">No 😅</button>
+
+<!-- Romantic music -->
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function yes(){
+  alert("Yay! ❤️ I LOVE YOU MA PiLLa UmmAAh!");
+}
+
+function move(){
+  var button = document.getElementById("no");
+  button.style.position="absolute";
+  button.style.top=Math.random()*400+"px";
+  button.style.left=Math.random()*400+"px";
+}
+
+/* create floating hearts */
+setInterval(function(){
+  var heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤️";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(20+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+
+  setTimeout(function(){
+    heart.remove();
+  },6000);
+},500);
+
+</script>
+
+</body>
+</html>
